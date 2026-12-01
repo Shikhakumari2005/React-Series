@@ -3,6 +3,7 @@ import React, { Component } from "react";
 import NewsItems from "./NewsItems";
 import Spinner from "./Spinner";
 import PropTypes from 'prop-types';
+import InfiniteScroll from "react-infinite-scroll-component";
 
 export default class News extends Component {
 
@@ -120,7 +121,19 @@ export default class News extends Component {
         <h1 className="text-centre">NewsApp - Top Headlines 
         {this.capitalizerFirstLetter(this.props.category)}
         </h1>
-        {!this.state.loading &&  <Spinner/>}
+        {/* {!this.state.loading &&  <Spinner/>}
+        
+        
+        */}
+
+
+        <infiniteScroll
+          datalength={this.state.articles.length}
+          next={this.fetchMoreData}
+          HasMore={true}
+          loader={<h4>Loading...</h4>}
+
+        >
 
         <div className="row ">
           {this.state.articles?.map((element) => {
@@ -140,6 +153,8 @@ export default class News extends Component {
             );
           })}
         </div>
+        </infiniteScroll>
+
         <div className="container d-flex justify-content-between my-4">
         <button 
         disabled={this.state.page<=1}
