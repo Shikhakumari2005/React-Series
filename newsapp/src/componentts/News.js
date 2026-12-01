@@ -19,6 +19,12 @@ export default class News extends Component {
     pageSize: PropTypes.number,
     category: PropTypes.string,
   }
+
+
+
+  capitalizeFirstLetter=(string)=>{
+    return string.charAt(0).toUppCase() +string.slice(1)
+  }
   // Keep your existing news array here
   constructor(props) {
     super(props);
@@ -29,7 +35,7 @@ export default class News extends Component {
       page:1,
       totalResults:0,
     };
-    document.title=this.props.category;
+    document.title=`${this.capitalizerFirstLetter(this.props.category)}-NewsApp`;
   }
 
   async updateNews(){
@@ -111,7 +117,9 @@ export default class News extends Component {
   render() {
     return (
       <div className="container my-4">
-        <h1 className="text-centre">NewsApp - Top Headlines</h1>
+        <h1 className="text-centre">NewsApp - Top Headlines 
+        {this.capitalizerFirstLetter(this.props.category)}
+        </h1>
         {!this.state.loading &&  <Spinner/>}
 
         <div className="row ">
