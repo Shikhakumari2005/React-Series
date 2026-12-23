@@ -38,4 +38,4 @@ npm run start
 
 <img src="./src/Screenshort1.png" />
 
-<img src="./src/Screenshot2.png" />
+<img src="./src/Screenshort2.png" />
